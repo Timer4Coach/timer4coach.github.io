@@ -1,4 +1,4 @@
-# Timer4Coachs, pages web
+# Timer4Coach, pages web
 
 Pages publiées par GitHub Pages sur `timer4coachs.github.io` :
 
@@ -10,4 +10,4 @@ Le code de l'app iPhone et Apple Watch est dans un dépôt privé.
 
 ## Connecter une IA
 
-Toutes les IA qui acceptent un connecteur MCP (Claude, ChatGPT, Le Chat, Grok, Perplexity…) : ajouter un connecteur personnalisé « Timer4Coachs » à l'adresse `https://uyykwnzvwwaerzpgsqsp.supabase.co/functions/v1/mcp`. Au premier usage, l'IA ouvre la page `oauth/` : accepter dans l'app Timer4Coachs, une seule fois.
+Toutes les IA qui acceptent un connecteur MCP (Claude, ChatGPT, Le Chat, Grok, Perplexity…) : ajouter un connecteur personnalisé « Timer4Coach » à l'adresse `https://uyykwnzvwwaerzpgsqsp.supabase.co/functions/v1/mcp`. Au premier usage, l'IA ouvre la page `oauth/` : accepter dans l'app Timer4Coach, une seule fois.

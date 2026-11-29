@@ -1,4 +1,4 @@
-/* Ancienne app web Timer4Coachs, retirée : ce service worker vide son cache hors ligne et se désinstalle,
+/* Ancienne app web Timer4Coach, retirée : ce service worker vide son cache hors ligne et se désinstalle,
    pour que les téléphones où elle était installée affichent la page d'accueil actuelle. */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
