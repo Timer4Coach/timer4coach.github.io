@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Seuls ce site et le temps réel Supabase sont joignables : un message piégé ne peut rien charger d'ailleurs. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src wss://uyykwnzvwwaerzpgsqsp.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Timer4Coach TV</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+/* Écran web de Timer4Coach : affiche la séance que mène un iPhone (code de 6 caractères).
+   JavaScript ES5 sans bibliothèque, pour les navigateurs des TV anciennes. */
+:root{--ink:#0B0B0C;--panel:#141517;--line:#2A2C30;--text:#F2EFE6;--muted:#A3A5AA;--dim:#8E9096;--lime:#C6FF1A;--c:#C6FF1A;
+  --fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ft:"Barlow","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--text);font-family:var(--ft);overflow:hidden;cursor:none}
+.cache{display:none!important}
+/* Marges de 4 % : certaines TV rognent les bords de l'image. */
+#ecran{position:absolute;top:4vh;bottom:4vh;left:4vw;right:4vw}
+.centre{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 4vw}
+.grand{font-family:var(--fd);font-weight:900;text-transform:uppercase;color:var(--lime);font-size:13vh;font-size:min(13vh,10vw);line-height:1}
+.sous{font-weight:700;font-size:4.2vh;color:var(--muted);margin-top:2.5vh}
+.code{font-family:var(--fd);font-weight:900;font-size:7vh;letter-spacing:1.2vh;color:var(--lime)}
+#saisie{margin-top:4vh;display:flex;gap:2vw;align-items:center}
+#saisie input{font-family:var(--fd);font-weight:900;font-size:8vh;letter-spacing:1.5vh;text-transform:uppercase;width:42vh;text-align:center;
+  background:var(--panel);color:var(--lime);border:.4vh solid var(--line);border-radius:2vh;padding:1vh 2vh;cursor:auto}
+#saisie button{font-family:var(--ft);font-weight:700;font-size:4vh;background:var(--lime);color:var(--ink);border:0;border-radius:2vh;padding:2vh 4vh;cursor:pointer}
+/* Cadran : 64 % de la hauteur, toute la largeur sert de barre de progression. */
+/* Bandeau (logo et nom de la salle, coach) : 11 % en haut quand l'iPhone en envoie un. */
+#entete{position:absolute;top:0;left:0;right:0;height:11%;display:flex;align-items:center;gap:1.6vw;white-space:nowrap}
+#logo{height:100%;max-width:30%;object-fit:contain;border-radius:1vh}
+#salle{font-family:var(--fd);font-weight:800;font-size:4.6vh;letter-spacing:.3vh;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+#coach{margin-left:auto;text-align:right;line-height:1}
+#coach .etiq{display:block;font-family:var(--fd);font-weight:800;font-size:2.6vh;letter-spacing:.3vh;text-transform:uppercase;color:var(--dim)}
+#nomCoach{font-family:var(--fd);font-weight:900;font-size:5.4vh;letter-spacing:.3vh;text-transform:uppercase;color:var(--lime)}
+/* Cadran : 80 % de la hauteur (66,5 % sous le bandeau), toute la largeur sert de barre de progression. */
+#cadran{position:absolute;top:0;left:0;right:0;height:80%;background:var(--panel);overflow:hidden;border-radius:1.5vh}
+#cadran.consigne{background:var(--text)}
+/* Le cadran ne montre que le temps : bloc, rang et exercice sont dans la colonne de droite. */
+#cadran .haut,#cadran .lib{display:none}
+.contenu{position:absolute;top:0;bottom:0;left:0;padding:2.4vh 3vw;display:flex;flex-direction:column}
+.haut{display:flex;justify-content:space-between;font-family:var(--fd);font-weight:800;font-size:6vh;letter-spacing:.3vh;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden}
+.haut span:first-child{overflow:hidden;text-overflow:ellipsis}
+.temps{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:900;font-size:36vh;font-size:min(36vh,24vw);line-height:1;font-variant-numeric:tabular-nums}
+.lib{font-weight:700;font-size:5.4vh;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.base .temps{color:var(--c)}
+#cadran.consigne .contenu{color:var(--ink)}
+#cadran.consigne .temps{color:var(--ink)}
+#remplissage{position:absolute;top:0;bottom:0;left:0;width:0;overflow:hidden;background:var(--c)}
+#remplissage .contenu{color:var(--ink)}
+#hachures{position:absolute;top:0;bottom:0;left:0;width:0;border-right:3px solid var(--c);
+  background:repeating-linear-gradient(-45deg,var(--h) 0,var(--h) 22px,var(--ink) 22px,var(--ink) 44px)}
+#pause{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--fd);font-weight:900;font-size:11vh;text-transform:uppercase;
+  color:var(--lime);background:rgba(11,11,12,.85);padding:1vh 4vh;border-radius:2vh;white-space:nowrap}
+/* Instructions */
+#seance.avecEntete #cadran{top:14%;height:66.5%}
+/* Une seule ligne : la consigne, qui défile si elle est trop longue. */
+#infos{position:absolute;top:80%;bottom:0;left:0;right:0;padding:2.6vh 3vw 0}
+#seance.avecEntete #infos{top:80.5%}
+#ligne{display:flex;align-items:baseline;white-space:nowrap}
+#defile{flex:1;min-width:0;overflow:hidden;margin-right:3vw}
+#defile span{display:inline-block;font-weight:700;font-size:5vh}
+#copie{padding-left:6vh}
+#ligne .etiq{font-family:var(--fd);font-weight:800;font-size:3vh;letter-spacing:.3vh;text-transform:uppercase;color:var(--dim);margin-right:1.4vw}
+#barre{height:6px;background:var(--line);border-radius:3px;margin-top:1.6vh;overflow:hidden}
+#barre div{height:100%;width:0;background:rgba(242,239,230,.7)}
+#mi{position:absolute;top:0;bottom:0;left:0;right:0;background:rgba(11,11,12,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#mi .t{font-family:var(--fd);font-weight:800;font-size:5vh;letter-spacing:.5vh;text-transform:uppercase;color:var(--c)}
+#mi .m{font-family:var(--fd);font-weight:900;font-size:16vh;text-transform:uppercase;line-height:1}
+/* État de la liaison, discret dans le coin. */
+#liaison{position:fixed;right:2vw;bottom:1.5vh;font-size:2.4vh;color:var(--dim)}
+#liaison:before{content:"";display:inline-block;width:1.4vh;height:1.4vh;border-radius:50%;background:#FF3B30;margin-right:1vh;vertical-align:middle}
+#liaison.ok:before{background:var(--lime)}
+/* Pendant la séance, l'état de la liaison ne s'affiche que s'il y a un problème. */
+#liaison.ok.discret{display:none}
+/* Heure, en petit au milieu du bandeau. */
+#horloge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--fd);font-weight:800;font-size:4.6vh;letter-spacing:.3vh;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Programme du bloc : le chrono prend les 2/3, la liste des exercices le dernier tiers, sans cadre. */
+#prog{position:absolute;top:0;bottom:17%;right:0;width:33%;padding-top:1vh;overflow:hidden;display:none}
+#seance.avecProg #prog{display:block}
+#seance.avecEntete #prog{top:14%}
+#seance.avecProg #cadran{right:36%;height:auto;bottom:17%}
+#seance.avecProg #infos{top:83%;padding:0}
+#nomProg .rangProg{color:var(--c);margin-right:1.2vw}
+#nomProg{font-family:var(--fd);font-weight:900;font-size:6.4vh;text-transform:uppercase;line-height:1;letter-spacing:.2vh;max-height:2em;overflow:hidden}
+#listeProg{list-style:none;margin-top:2.6vh}
+#listeProg li{display:flex;align-items:baseline;gap:1.2vw;font-weight:700;font-size:4.8vh;line-height:1.05;margin-bottom:1.8vh}
+/* Un seul axe : la colonne des nombres a la même largeur partout, alignée à droite. */
+#listeProg .n{flex:none;width:9vh;font-family:var(--fd);font-weight:900;font-size:6.4vh;color:var(--lime);text-align:right;font-variant-numeric:tabular-nums}
+#listeProg .t{min-width:0;overflow:hidden;max-height:3.2em}
+#listeProg.large .n{width:13vh;font-size:5vh}
+#listeProg li.s{font-size:4.2vh}
+#listeProg li.s .n{font-size:5.4vh;color:var(--text)}
+#listeProg li.on{background:var(--c);color:var(--ink);border-radius:1vh;padding:.4vh 1vw;margin-left:-1vw;margin-right:-1vw}
+#listeProg li.on .n{color:var(--ink)}
+/* Scaling en bas, façon commentaires : le niveau en gras blanc. */
+#notesL{flex:1;min-width:0;margin-right:3vw;display:none;font-size:3.3vh;color:var(--muted);line-height:1.35}
+#notesL div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Une seule note (la consigne d'un bloc sans scaling) : elle peut tenir sur deux lignes. */
+#notesL div:only-child{white-space:normal;max-height:2.7em}
+#notesL b{font-family:var(--fd);font-weight:900;letter-spacing:.2vh;color:var(--text);margin-right:.6vw}
+#seance.avecProg #defile{display:none}
+#seance.avecProg #notesL{display:block}
+#seance.avecProg #ligne{align-items:flex-end;height:calc(100% - 1.6vh - 6px)}
+#seance.avecProg #ligne > span{padding-bottom:.4vh}
+/* Avant le départ : l'heure en grand sur fond noir, la séance entière à droite. */
+#seance.attente #cadran{background:none}
+#seance.attente #horloge,#seance.attente #infos,#seance.attente #prog,#seance.attente #remplissage,#seance.attente #hachures{visibility:hidden}
+#seance.attente .base .temps{color:var(--text)}
+#seance.avant #cadran{background:none}
+#seance.avant .haut,#seance.avant .lib,#seance.avant #pause,#seance.avant #horloge,#seance.avant #barre,#seance.avant #hachures{visibility:hidden}
+#seance.avant .base .temps{color:var(--text)}
+#seance.avant #nomProg{font-size:5.2vh}
+#seance.avant #listeProg{margin-top:1.4vh}
+#seance.avant #listeProg li{font-size:4.1vh;margin-bottom:.7vh}
+#seance.avant #listeProg .n{font-size:5.6vh}
+#seance.avant #listeProg li.s{font-size:3.8vh}
+#seance.avant #listeProg li.s .n{font-size:4.6vh}
+</style>
+</head>
+<body>
+<div id="ecran">
+  <div id="accueil" class="centre">
+    <div class="grand">Timer4Coach</div>
+    <div class="sous" id="consigneCode">Code de l'iPhone (TV dans Timer4Coach)</div>
+    <form id="saisie">
+      <input id="champ" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button type="submit">OK</button>
+    </form>
+  </div>
+  <div id="message" class="centre cache">
+    <div class="grand" id="mTitre"></div>
+    <div class="sous" id="mSous"></div>
+    <div class="sous code" id="mCode"></div>
+  </div>
+  <div id="seance" class="cache">
+    <div id="entete" class="cache">
+      <img id="logo" class="cache" alt="">
+      <span id="salle"></span>
+      <span id="horloge"></span>
+      <span id="coach"><span class="etiq" id="etiqCoach"></span><span id="nomCoach"></span></span>
+    </div>
+    <div id="cadran">
+      <div id="hachures"></div>
+      <div class="contenu base" id="c1"><div class="haut"><span class="bloc"></span><span class="rang"></span></div><div class="temps"></div><div class="lib"></div></div>
+      <div id="remplissage"><div class="contenu" id="c2"><div class="haut"><span class="bloc"></span><span class="rang"></span></div><div class="temps"></div><div class="lib"></div></div></div>
+      <div id="pause" class="cache"></div>
+    </div>
+    <div id="prog"><div id="nomProg"></div><ul id="listeProg"></ul></div>
+    <div id="infos">
+      <div id="ligne"><div id="notesL"></div><div id="defile"><span id="consigne"></span><span id="copie" class="cache"></span></div></div>
+      <div id="barre"><div></div></div>
+    </div>
+    <div id="mi" class="cache"><div class="t" id="miT"></div><div class="m" id="miM"></div></div>
+  </div>
+</div>
+<div id="liaison">…</div>
+<script src="tv.js"></script>
+</body>
+</html>
