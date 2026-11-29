@@ -95,7 +95,7 @@
     return;
   }
 
-  var lien = "timer4coachs://autoriser?id=" + encodeURIComponent(id);
+  var lien = "timer4coach://autoriser?id=" + encodeURIComponent(id);
   var surIPhone = /iPhone|iPod/.test(navigator.userAgent) ||
     (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && /iPad/.test(navigator.userAgent));
   if (surIPhone) {
