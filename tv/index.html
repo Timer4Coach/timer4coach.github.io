@@ -7,10 +7,10 @@
 <!-- Seuls ce site et le temps réel Supabase sont joignables : un message piégé ne peut rien charger d'ailleurs. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src wss://uyykwnzvwwaerzpgsqsp.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Timer4Coachs TV</title>
+<title>Timer4Coach TV</title>
 <link rel="stylesheet" href="../fonts.css">
 <style>
-/* Écran web de Timer4Coachs : affiche la séance que mène un iPhone (code de 6 caractères).
+/* Écran web de Timer4Coach : affiche la séance que mène un iPhone (code de 6 caractères).
    JavaScript ES5 sans bibliothèque, pour les navigateurs des TV anciennes. */
 :root{--ink:#0B0B0C;--panel:#141517;--line:#2A2C30;--text:#F2EFE6;--muted:#A3A5AA;--dim:#8E9096;--lime:#C6FF1A;--c:#C6FF1A;
   --fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ft:"Barlow","Helvetica Neue",Arial,sans-serif}
@@ -123,8 +123,8 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:var(--
 <body>
 <div id="ecran">
   <div id="accueil" class="centre">
-    <div class="grand">Timer4Coachs</div>
-    <div class="sous" id="consigneCode">Code de l'iPhone (TV dans Timer4Coachs)</div>
+    <div class="grand">Timer4Coach</div>
+    <div class="sous" id="consigneCode">Code de l'iPhone (TV dans Timer4Coach)</div>
     <form id="saisie">
       <input id="champ" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <button type="submit">OK</button>
