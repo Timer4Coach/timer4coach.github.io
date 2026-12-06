@@ -14,13 +14,13 @@
 
 <section id="fr" lang="fr">
 <h1>Confidentialité</h1>
-<p class="date">Politique de confidentialité de l'app Timer4Coach (iPhone et Apple Watch). Mise à jour le 28/11/2026.</p>
+<p class="date">Politique de confidentialité de l'app Timer4Coach (iPhone et Apple Watch, téléphone Android et montre Wear OS). Mise à jour le 06/12/2026.</p>
 
 <h2>En bref</h2>
 <ul>
 <li>Pas de publicité, pas de pistage, pas de mesure d'audience. Aucune donnée n'est vendue ni cédée.</li>
 <li>L'app gratuite n'envoie rien à notre serveur. Le compte, anonyme (sans e-mail ni mot de passe), n'est créé que lorsqu'un abonné utilise une fonction en ligne.</li>
-<li>Vos séances, votre minutage et vos réglages restent sur votre iPhone et votre Apple Watch.</li>
+<li>Vos séances, votre minutage et vos réglages restent sur votre téléphone et votre montre.</li>
 <li>Seul ce que vous partagez avec d'autres coachs passe par notre serveur, hébergé dans l'Union européenne.</li>
 <li>Le bouton « Supprimer mes données » efface tout, immédiatement. Sans abonnement, les données en ligne sont supprimées automatiquement.</li>
 </ul>
@@ -29,13 +29,13 @@
 <p>Xavier Roux, éditeur de Timer4Coach. Contact : <a href="mailto:timer4coach@icloud.com">timer4coach@icloud.com</a>.</p>
 
 <h2>Données qui restent sur vos appareils</h2>
-<p>Les séances (incluses ou importées), le minutage, l'historique local, les réglages et le choix de la musique sont enregistrés uniquement sur votre iPhone, et transmis à votre Apple Watch par la liaison d'Apple entre les deux appareils. Nous n'y avons pas accès.</p>
+<p>Les séances (incluses ou importées), le minutage, l'historique local, les réglages et le choix de la musique sont enregistrés uniquement sur votre téléphone, et transmis à votre montre par la liaison entre les deux appareils (celle d'Apple sur iPhone, celle des services Google Play sur Android). Nous n'y avons pas accès.</p>
 
 <h2>Données transmises à notre serveur</h2>
 <p>Les fonctions en ligne, réservées aux abonnés (groupes, séances partagées, séance synchronisée, débriefs, écran web, montre à distance, connecteur IA), utilisent un serveur Supabase hébergé dans l'Union européenne. Il reçoit :</p>
 <ul>
 <li><strong>Un identifiant anonyme</strong>, créé à la première fonction en ligne utilisée. Il ne contient ni nom, ni e-mail, ni numéro de téléphone.</li>
-<li><strong>La preuve d'abonnement</strong> signée par Apple : identifiant de l'abonnement, échéance, essai ou non.</li>
+<li><strong>La preuve d'abonnement</strong> : transaction signée par Apple sur iPhone, jeton d'achat Google Play sur Android ; identifiant de l'abonnement, échéance, essai ou non.</li>
 <li><strong>Le nom de coach</strong> que vous affichez aux membres de vos groupes (vous le choisissez, un pseudonyme suffit).</li>
 <li><strong>Vos groupes</strong> : nom du groupe, code d'invitation, liste des membres et dates d'arrivée.</li>
 <li><strong>Les séances que vous partagez</strong> avec un groupe : titre et contenu de la fiche.</li>
@@ -45,25 +45,26 @@
 <p>Ces données ne sont visibles que des membres des groupes concernés. Elles servent uniquement à faire fonctionner ces fonctions (exécution du service que vous utilisez).</p>
 
 <h2>Écran web (TV)</h2>
-<p>Quand vous affichez le chrono sur un écran web, l'iPhone envoie l'état de la séance par le serveur temps réel. Ces messages sont chiffrés de bout en bout (AES-GCM, clé échangée avec le seul écran que vous avez autorisé) : le serveur ne peut pas les lire et ne les conserve pas. La page de l'écran est hébergée par GitHub Pages, qui enregistre, comme tout hébergeur, les adresses IP des visiteurs dans ses journaux techniques.</p>
+<p>Quand vous affichez le chrono sur un écran web, le téléphone envoie l'état de la séance par le serveur temps réel. Ces messages sont chiffrés de bout en bout (AES-GCM, clé échangée avec le seul écran que vous avez autorisé) : le serveur ne peut pas les lire et ne les conserve pas. La page de l'écran est hébergée par GitHub Pages, qui enregistre, comme tout hébergeur, les adresses IP des visiteurs dans ses journaux techniques.</p>
 
 <h2>Dictée</h2>
-<p>La dictée des débriefs utilise la reconnaissance vocale d'Apple. Le micro n'est actif que pendant la dictée. Selon votre appareil et votre langue, l'audio peut être traité sur l'iPhone ou par les serveurs d'Apple, selon la politique de confidentialité d'Apple. Nous ne recevons ni n'enregistrons l'audio, seulement le texte que vous validez dans un débrief.</p>
+<p>La dictée des débriefs utilise la reconnaissance vocale du système : celle d'Apple sur iPhone, celle de Google (ou du fabricant) sur Android. Le micro n'est actif que pendant la dictée. Selon votre appareil et votre langue, l'audio peut être traité sur le téléphone ou par les serveurs de ce fournisseur, selon sa politique de confidentialité. Nous ne recevons ni n'enregistrons l'audio, seulement le texte que vous validez dans un débrief.</p>
 
 <h2>Musique</h2>
-<p>L'accès à votre bibliothèque Musique sert uniquement à jouer la playlist choisie pendant la séance. Rien n'est transmis.</p>
+<p>Sur iPhone, l'accès à votre bibliothèque Musique sert uniquement à jouer la playlist choisie pendant la séance. Sur Android, les fichiers audio que vous choisissez sont lus depuis votre téléphone. Rien n'est transmis.</p>
 
 <h2>Achats</h2>
-<p>L'abonnement et son essai gratuit se font par l'App Store. Apple traite le paiement ; nous ne recevons aucune donnée bancaire. Pour ouvrir les fonctions en ligne, l'app transmet à notre serveur la preuve d'abonnement signée par Apple (identifiant de l'abonnement, échéance, essai ou non), rattachée à votre compte anonyme. Apple nous informe aussi des renouvellements, résiliations et remboursements de cet abonnement.</p>
+<p>L'abonnement et son essai gratuit se font par l'App Store sur iPhone et par Google Play sur Android. Apple ou Google traite le paiement ; nous ne recevons aucune donnée bancaire. Pour ouvrir les fonctions en ligne, l'app transmet à notre serveur la preuve d'abonnement (transaction signée par Apple, ou jeton d'achat Google Play que notre serveur fait vérifier par Google), rattachée à votre compte anonyme. Apple et Google nous informent aussi des renouvellements, résiliations et remboursements de cet abonnement.</p>
 
 <h2>Durée de conservation et suppression</h2>
-<p>Les données du serveur sont conservées tant que votre abonnement est en cours. Elles sont supprimées automatiquement 7 jours après la fin d'un essai gratuit non suivi d'un abonnement ou l'arrêt d'un abonnement. Un compte créé sans abonnement enregistré est supprimé après 7 jours. Dans l'onglet « Coachs », le bouton « Supprimer mes données » efface votre profil, vos séances partagées, vos débriefs et votre compte, et vous retire de vos groupes (un groupe resté vide est supprimé). Les séances que d'autres coachs ont déjà importées restent sur leurs appareils. Supprimer l'app ne résilie pas l'abonnement (à faire dans les réglages de votre compte Apple) ; les données suivent alors les délais ci-dessus.</p>
+<p>Les données du serveur sont conservées tant que votre abonnement est en cours. Elles sont supprimées automatiquement 7 jours après la fin d'un essai gratuit non suivi d'un abonnement ou l'arrêt d'un abonnement. Un compte créé sans abonnement enregistré est supprimé après 7 jours. Dans l'onglet « Coachs », le bouton « Supprimer mes données » efface votre profil, vos séances partagées, vos débriefs et votre compte, et vous retire de vos groupes (un groupe resté vide est supprimé). Les séances que d'autres coachs ont déjà importées restent sur leurs appareils. Supprimer l'app ne résilie pas l'abonnement (à faire dans les réglages de votre compte Apple, ou dans Google Play sur Android) ; les données suivent alors les délais ci-dessus.</p>
 
 <h2>Sous-traitants</h2>
 <ul>
 <li>Supabase (hébergement de la base et du temps réel, région Union européenne).</li>
 <li>GitHub (hébergement de la page de l'écran web).</li>
-<li>Apple (App Store, achats, liaison avec la montre, reconnaissance vocale).</li>
+<li>Apple (App Store, achats, liaison avec la montre, reconnaissance vocale), pour l'app iPhone.</li>
+<li>Google (Google Play, achats, liaison avec la montre, reconnaissance vocale), pour l'app Android.</li>
 </ul>
 
 <h2>Vos droits</h2>
@@ -74,13 +75,13 @@
 
 <section id="en" lang="en">
 <h1>Privacy</h1>
-<p class="date">Privacy policy of the Timer4Coach app (iPhone and Apple Watch). Updated 22 November 2026.</p>
+<p class="date">Privacy policy of the Timer4Coach app (iPhone and Apple Watch, Android phone and Wear OS watch). Updated 6 December 2026.</p>
 
 <h2>In short</h2>
 <ul>
 <li>No ads, no tracking, no analytics. No data is sold or shared.</li>
 <li>The free app sends nothing to our server. The anonymous account (no email, no password) is created only when a subscriber uses an online feature.</li>
-<li>Your sessions, timings and settings stay on your iPhone and Apple Watch.</li>
+<li>Your sessions, timings and settings stay on your phone and watch.</li>
 <li>Only what you share with other coaches goes through our server, hosted in the European Union.</li>
 <li>The "Delete My Data" button erases everything, immediately. Without a subscription, online data is deleted automatically.</li>
 </ul>
@@ -89,13 +90,13 @@
 <p>Xavier Roux, publisher of Timer4Coach. Contact: <a href="mailto:timer4coach@icloud.com">timer4coach@icloud.com</a>.</p>
 
 <h2>Data that stays on your devices</h2>
-<p>Sessions (included or imported), timings, local history, settings and music choices are stored only on your iPhone and sent to your Apple Watch through Apple's link between the two devices. We have no access to them.</p>
+<p>Sessions (included or imported), timings, local history, settings and music choices are stored only on your phone and sent to your watch through the link between the two devices (Apple's on iPhone, Google Play services' on Android). We have no access to them.</p>
 
 <h2>Data sent to our server</h2>
 <p>Online features, reserved for subscribers (groups, shared sessions, synchronized session, debriefs, web screen, remote watch, AI connector), use a Supabase server hosted in the European Union. It receives:</p>
 <ul>
 <li><strong>An anonymous identifier</strong>, created the first time you use an online feature. It contains no name, email or phone number.</li>
-<li><strong>The proof of subscription</strong> signed by Apple: subscription ID, expiry, trial or not.</li>
+<li><strong>The proof of subscription</strong>: transaction signed by Apple on iPhone, Google Play purchase token on Android; subscription ID, expiry, trial or not.</li>
 <li><strong>The coach name</strong> shown to your group members (you choose it; a nickname is fine).</li>
 <li><strong>Your groups</strong>: group name, invitation code, member list and join dates.</li>
 <li><strong>Sessions you share</strong> with a group: title and content.</li>
@@ -105,25 +106,26 @@
 <p>This data is visible only to the members of the groups concerned and is used only to provide these features.</p>
 
 <h2>Web screen (TV)</h2>
-<p>When you show the timer on a web screen, the iPhone sends the session state through the real-time server. These messages are end-to-end encrypted (AES-GCM, with a key exchanged only with the screen you authorized): the server cannot read them and does not store them. The screen page is hosted on GitHub Pages, which, like any host, logs visitors' IP addresses in its technical logs.</p>
+<p>When you show the timer on a web screen, the phone sends the session state through the real-time server. These messages are end-to-end encrypted (AES-GCM, with a key exchanged only with the screen you authorized): the server cannot read them and does not store them. The screen page is hosted on GitHub Pages, which, like any host, logs visitors' IP addresses in its technical logs.</p>
 
 <h2>Dictation</h2>
-<p>Debrief dictation uses Apple's speech recognition. The microphone is on only while you dictate. Depending on your device and language, audio may be processed on the iPhone or by Apple's servers, under Apple's privacy policy. We never receive or store audio, only the text you keep in a debrief.</p>
+<p>Debrief dictation uses the system's speech recognition: Apple's on iPhone, Google's (or the manufacturer's) on Android. The microphone is on only while you dictate. Depending on your device and language, audio may be processed on the phone or by that provider's servers, under its privacy policy. We never receive or store audio, only the text you keep in a debrief.</p>
 
 <h2>Music</h2>
-<p>Access to your Music library is used only to play the chosen playlist during a session. Nothing is sent.</p>
+<p>On iPhone, access to your Music library is used only to play the chosen playlist during a session. On Android, the audio files you choose are played from your phone. Nothing is sent.</p>
 
 <h2>Purchases</h2>
-<p>The subscription and its free trial go through the App Store. Apple handles payment; we receive no banking data. To unlock online features, the app sends our server the proof of subscription signed by Apple (subscription ID, expiry, trial or not), linked to your anonymous account. Apple also notifies us of renewals, cancellations and refunds of this subscription.</p>
+<p>The subscription and its free trial go through the App Store on iPhone and Google Play on Android. Apple or Google handles payment; we receive no banking data. To unlock online features, the app sends our server the proof of subscription (transaction signed by Apple, or Google Play purchase token that our server has Google verify), linked to your anonymous account. Apple and Google also notify us of renewals, cancellations and refunds of this subscription.</p>
 
 <h2>Retention and deletion</h2>
-<p>Server data is kept while your subscription is active. It is deleted automatically 7 days after a free trial that is not followed by a subscription ends, or after a subscription stops. An account created without a recorded subscription is deleted after 7 days. In the "Coaches" tab, "Delete My Data" erases your profile, shared sessions, debriefs and account, and removes you from your groups (an empty group is deleted). Sessions other coaches have already imported stay on their devices. Deleting the app does not cancel the subscription (do that in your Apple account settings); data then follows the periods above.</p>
+<p>Server data is kept while your subscription is active. It is deleted automatically 7 days after a free trial that is not followed by a subscription ends, or after a subscription stops. An account created without a recorded subscription is deleted after 7 days. In the "Coaches" tab, "Delete My Data" erases your profile, shared sessions, debriefs and account, and removes you from your groups (an empty group is deleted). Sessions other coaches have already imported stay on their devices. Deleting the app does not cancel the subscription (do that in your Apple account settings, or in Google Play on Android); data then follows the periods above.</p>
 
 <h2>Processors</h2>
 <ul>
 <li>Supabase (database and real-time hosting, European Union region).</li>
 <li>GitHub (web screen page hosting).</li>
-<li>Apple (App Store, purchases, watch link, speech recognition).</li>
+<li>Apple (App Store, purchases, watch link, speech recognition), for the iPhone app.</li>
+<li>Google (Google Play, purchases, watch link, speech recognition), for the Android app.</li>
 </ul>
 
 <h2>Your rights</h2>
