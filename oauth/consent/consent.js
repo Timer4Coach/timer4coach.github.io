@@ -111,29 +111,50 @@
   texte("texteAttente", t.attente);
   montrer("attente", true);
 
-  var debut = Date.now(), fini = false;
+  var debut = Date.now(), fini = false, enCours = false, minuteur = null;
   function finir(message) {
     fini = true;
     montrer("attente", false); montrer("ordinateur", false); montrer("mobile", false);
     texte("message", message); montrer("message", true);
   }
+  function plusTard(ms) { clearTimeout(minuteur); minuteur = setTimeout(relire, ms); }
+  // Sur iPhone, la page est gelée pendant que le coach accepte dans l'app : une lecture en cours peut alors
+  // ne jamais aboutir (ni réponse, ni erreur) et la boucle s'arrêtait, la page restant « en attente ».
+  // D'où un délai maximal par lecture, et une relecture immédiate quand le coach revient sur la page.
   function relire() {
-    if (fini) return;
+    if (fini || enCours) return;
     if (Date.now() - debut > DUREE_MAX) { finir(t.expire); return; }
+    // Page masquée (onglet en arrière-plan, coach dans l'app) : aucune lecture ; auRetour relance la boucle
+    // dès que la page redevient visible, et la limite de 15 minutes s'applique alors.
+    if (document.hidden) { clearTimeout(minuteur); return; }
+    enCours = true;
+    var abandon = typeof AbortController === "function" ? new AbortController() : null;
+    var garde = setTimeout(function () { if (abandon) abandon.abort(); }, 8000);
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: CLE },
-      body: JSON.stringify({ p_id: id })
+      body: JSON.stringify({ p_id: id }),
+      cache: "no-store",
+      signal: abandon ? abandon.signal : undefined
     }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (url) {
+        enCours = false; clearTimeout(garde);
         if (typeof url === "string" && /^https?:\/\//.test(url)) {
           finir(t.fait);
           location.replace(url);
         } else {
-          setTimeout(relire, 2000);
+          plusTard(2000);
         }
       })
-      .catch(function () { setTimeout(relire, 4000); });
+      .catch(function () { enCours = false; clearTimeout(garde); plusTard(4000); });
   }
+  function auRetour() {
+    if (document.visibilityState === "hidden" || fini) return;
+    if (enCours) return; // la garde de 8 s relance la boucle si cette lecture reste bloquée
+    clearTimeout(minuteur); relire();
+  }
+  document.addEventListener("visibilitychange", auRetour);
+  window.addEventListener("pageshow", auRetour);
+  window.addEventListener("focus", auRetour);
   relire();
 })();
