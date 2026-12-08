@@ -10,7 +10,7 @@
 <title>Timer4Coach TV</title>
 <link rel="stylesheet" href="../fonts.css">
 <style>
-/* Écran web de Timer4Coach : affiche la séance que mène un iPhone (code de 6 caractères).
+/* Écran web de Timer4Coach : affiche la séance que mène un téléphone (iPhone ou Android) (code de 6 caractères).
    JavaScript ES5 sans bibliothèque, pour les navigateurs des TV anciennes. */
 :root{--ink:#0B0B0C;--panel:#141517;--line:#2A2C30;--text:#F2EFE6;--muted:#A3A5AA;--dim:#8E9096;--lime:#C6FF1A;--c:#C6FF1A;
   --fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ft:"Barlow","Helvetica Neue",Arial,sans-serif}
@@ -28,7 +28,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:var(--
   background:var(--panel);color:var(--lime);border:.4vh solid var(--line);border-radius:2vh;padding:1vh 2vh;cursor:auto}
 #saisie button{font-family:var(--ft);font-weight:700;font-size:4vh;background:var(--lime);color:var(--ink);border:0;border-radius:2vh;padding:2vh 4vh;cursor:pointer}
 /* Cadran : 64 % de la hauteur, toute la largeur sert de barre de progression. */
-/* Bandeau (logo et nom de la salle, coach) : 11 % en haut quand l'iPhone en envoie un. */
+/* Bandeau (logo et nom de la salle, coach) : 11 % en haut quand le téléphone en envoie un. */
 #entete{position:absolute;top:0;left:0;right:0;height:11%;display:flex;align-items:center;gap:1.6vw;white-space:nowrap}
 #logo{height:100%;max-width:30%;object-fit:contain;border-radius:1vh}
 #salle{font-family:var(--fd);font-weight:800;font-size:4.6vh;letter-spacing:.3vh;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
@@ -124,7 +124,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:var(--
 <div id="ecran">
   <div id="accueil" class="centre">
     <div class="grand">Timer4Coach</div>
-    <div class="sous" id="consigneCode">Code de l'iPhone (TV dans Timer4Coach)</div>
+    <div class="sous" id="consigneCode">Code affiché sur le téléphone (écran TV de Timer4Coach)</div>
     <form id="saisie">
       <input id="champ" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <button type="submit">OK</button>
